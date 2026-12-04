@@ -5,14 +5,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>車子使用說明</title>
 <style>
-  body{font-family:-apple-system,"PingFang TC",sans-serif;margin:0;padding:2rem;
-       background:#f4f1ea;color:#1c1c1c;text-align:center}
-  h1{font-size:2rem}
-  p{font-size:1.3rem;color:#555}
+  :root{
+    --bg:#f4f1ea; --card:#ffffff; --ink:#1c1c1c; --soft:#6b6b6b;
+    --line:#e3ded3; --accent:#2f5d50; --accent-soft:#e7efe9; --warn:#b4541f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,"PingFang TC","Heiti TC",sans-serif;
+    margin:0;background:var(--bg);color:var(--ink);
+    font-size:19px;line-height:1.7;-webkit-text-size-adjust:100%;
+  }
+  header{
+    background:var(--accent);color:#fff;padding:26px 20px 22px;
+    text-align:center;
+  }
+  header h1{margin:0;font-size:30px;letter-spacing:1px}
+  header p{margin:8px 0 0;font-size:16px;opacity:.9}
+
+  .menu{padding:18px 16px 4px;max-width:720px;margin:0 auto}
+  .menu-title{font-size:16px;color:var(--soft);margin:0 4px 10px}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .menu-grid a{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 10px;color:var(--ink);text-decoration:none;font-size:18px;
+    font-weight:600;min-height:62px;
+  }
+  .menu-grid a:active{background:var(--accent-soft)}
+  .menu-grid a .num{color:var(--accent);font-weight:700;margin-inline-end:6px}
+
+  main{max-width:720px;margin:0 auto;padding:10px 16px 60px}
+  section{margin-top:30px}
+  .sec-head{
+    display:flex;align-items:center;gap:10px;
+    border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:6px;
+  }
+  .sec-head .n{
+    background:var(--accent);color:#fff;border-radius:10px;
+    min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:18px;
+  }
+  .sec-head h2{margin:0;font-size:22px}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;margin-top:16px;
+  }
+  .card h3{margin:0 0 6px;font-size:21px}
+  .card .gist{margin:0 0 12px;color:#333;font-size:18px}
+  .card video{width:100%;border-radius:12px;background:#000;display:block}
+  .flag{
+    display:inline-block;background:#fbeee4;color:var(--warn);
+    border:1px solid #eccdb6;border-radius:8px;padding:2px 8px;
+    font-size:14px;margin-bottom:8px;
+  }
+  .note{color:var(--soft);font-size:15px;margin-top:10px}
+  .toTop{
+    position:fixed;right:16px;bottom:16px;background:var(--accent);color:#fff;
+    border:none;border-radius:50%;width:52px;height:52px;font-size:22px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);display:none;cursor:pointer;
+  }
+  .intro{
+    background:var(--accent-soft);border:1px solid #d3e2d8;border-radius:14px;
+    padding:14px 16px;margin-top:16px;font-size:17px;color:#2a4a40;
+  }
+  footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px}
 </style>
 </head>
 <body>
+<header>
   <h1>車子使用說明</h1>
-  <p>建置中，整理好就能看了。</p>
+  <p>Subaru · 點下面的分類，看影片學操作</p>
+</header>
+
+<nav class="menu">
+  <p class="menu-title">想看哪一項？點一下跳過去</p>
+  <div class="menu-grid" id="menu"></div>
+</nav>
+
+<main id="main">
+  <div class="intro">
+    下面每一段都是當天交車的實際講解影片。<br>
+    點影片中間的播放鍵就能看，旁邊有聲音講解。慢慢看，看不懂就再看一次。
+  </div>
+</main>
+
+<button class="toTop" id="toTop" aria-label="回到最上面">↑</button>
+
+<script>
+const SECTIONS = [
+  {
+    title:"基本操作",
+    cards:[
+      {v:"IMG_6380", t:"發動引擎", g:"右腳踩住煞車，按一下啟動鈕，車就發動了。"},
+      {v:"IMG_6392", t:"上車開門與上鎖（免鑰匙）", g:"手伸進門把內側就能開門；要上鎖按一下門把上的按鈕。"},
+      {v:"IMG_6363", t:"後視鏡：收摺與調整角度", g:"窄巷可手動收起後視鏡；用旋鈕選左或右，再上下左右調到看得清楚。這台不會自動收，停好熄火前記得先收。"},
+      {v:"IMG_6359", t:"調整駕駛視野（座椅／後視鏡）", g:"調到你坐著看得到前面、最順的位置。", flag:"辨識模糊，請確認這段到底在調座椅還是後視鏡"},
+      {v:"IMG_6362", t:"方向盤／拉桿調整", g:"扳到你順手的位置。", flag:"辨識模糊，請確認這段在調什麼"},
+      {v:"IMG_6360", t:"（某個圓形旋鈕）", g:"在比較車上的一個控制鈕。", flag:"多為閒聊、辨識不清，請確認是否要保留"}
+    ]
+  },
+  {
+    title:"燈光",
+    cards:[
+      {v:"IMG_6367", t:"大燈：固定放 AUTO 就好", g:"燈光開關固定在 AUTO，開車會自動開燈、過山洞也不用管，平常都不用動它。"},
+      {v:"IMG_6389", t:"霧燈（前、後）完整操作", g:"前霧燈先開；後霧燈往上彈一下、右邊橘燈會亮；再彈一下就關。天氣差才用，平常用前霧燈較多。（上面雙箭頭鍵是方向燈）"},
+      {v:"IMG_6386", t:"霧燈 · 補充：前後霧燈位置", g:"認一下前霧燈、後霧燈在哪。"},
+      {v:"IMG_6387", t:"霧燈 · 補充：前霧燈要先開", g:"要開霧燈，前霧燈必須先開。"},
+      {v:"IMG_6388", t:"霧燈 · 補充：後霧燈往上彈", g:"後霧燈往上彈一下，右邊橘燈亮就是開了。"}
+    ]
+  },
+  {
+    title:"行車輔助",
+    cards:[
+      {v:"IMG_6377", t:"電子手煞車（＋電動座椅）", g:"往上拉＝拉起手煞車；往下按＋踩煞車＝放開。忘了放，油門稍微一踩也會自動解除。座椅只有駕駛座能電動調上下左右。"},
+      {v:"IMG_6370", t:"自動駐車 Auto Hold", g:"停紅綠燈時腳可以放開煞車、車不會動；要停車入庫前記得關掉，不然踩了煞車車就定住、沒辦法倒車。"},
+      {v:"IMG_6371", t:"怠速自動熄火：開關在這", g:"等紅燈自動熄火的功能，有快捷鍵可開關。（建議平常關掉，見下一段說明）"},
+      {v:"IMG_6376", t:"排檔 PRND／M、音量、盲點偵測", g:"排檔 P倒車R空N前進D、M是手動檔；旁邊可調音量。盲點偵測：左右有車會嗶嗶叫，繼續倒還會自動煞車。"}
+    ]
+  },
+  {
+    title:"空調與除霧",
+    cards:[
+      {v:"IMG_6375", t:"冷氣／空調操作", g:"開關、溫度（左右可分開設）、風量、吹的方向；椅子底下也有出風孔。前擋除霧按扇形鍵（一次15分鐘）、後擋除霧是電熱線。"},
+      {v:"IMG_6366", t:"噴水與儀表板亮度", g:"噴水洗玻璃；儀表板和中間螢幕亮度會跟著光線自動變。"}
+    ]
+  },
+  {
+    title:"窗戶、油箱、車內燈",
+    cards:[
+      {v:"IMG_6365", t:"電動窗與兒童安全鎖", g:"按一下可鎖住其他三個窗戶，只剩駕駛這邊能開關（防小孩誤按）。注意：剛貼完隔熱紙約3–4天內先別用電動窗、別去搖。"},
+      {v:"IMG_6364", t:"油箱蓋（加油前要先解鎖）", g:"加油前按解鎖，油箱蓋才打得開。"},
+      {v:"IMG_6378", t:"車內閱讀燈", g:"開關要按到底；設定成跟車門連動就好，平常不用動。"}
+    ]
+  },
+  {
+    title:"中控螢幕",
+    cards:[
+      {v:"IMG_6374", t:"手機連接（CarPlay）與導航", g:"藍牙連上手機後，上車會自動連；導航用手機的 Google 地圖。要換別人的手機就按「新增」再連。按九宮格鍵回主畫面。"},
+      {v:"IMG_6369", t:"螢幕設定：時間／亮度／音量／自動上鎖", g:"時間、螢幕亮度對比、提示音量都可調；開門後30秒沒動會自動上鎖（秒數可改）。「密碼鎖定」是維修廠用的，別去動。"},
+      {v:"IMG_6368", t:"收音機電台設定", g:"長按數字鍵存電台，可存很多組。（一次性設定，平常用不到）"},
+      {v:"IMG_6383", t:"（媒體／中控畫面調整）", g:"調整中間螢幕的媒體來源。", flag:"多為閒聊、辨識不清，請確認是否要保留"}
+    ]
+  },
+  {
+    title:"儀表板資訊與保養",
+    cards:[
+      {v:"IMG_6384", t:"儀表板資訊與胎壓偵測", g:"可看旅程、平均油耗、還能開幾公里；胎壓要上路跑一下才會顯示真正數據，有不足會亮。"},
+      {v:"IMG_6385", t:"保養里程與雨刷 AUTO", g:"第一次保養在 1000 公里，之後每 1 萬公里一次（到了跟業務約時間）。雨刷固定放 AUTO，下雨會自動跟雨量調整。"}
+    ]
+  },
+  {
+    title:"待確認（幾乎沒聲音）",
+    cards:[
+      {v:"IMG_6361", t:"這段幾乎沒聲音", g:"沒聽到旁白。", flag:"是不是沒錄到講解？要不要放進來請你決定"},
+      {v:"IMG_6379", t:"這段幾乎沒聲音", g:"沒聽到旁白。", flag:"是不是沒錄到講解？要不要放進來請你決定"},
+      {v:"IMG_6390", t:"這段幾乎沒聲音", g:"沒聽到旁白。", flag:"是不是沒錄到講解？要不要放進來請你決定"},
+      {v:"IMG_6391", t:"這段幾乎沒聲音", g:"只聽到「手動開」。", flag:"是不是沒錄到講解？要不要放進來請你決定"}
+    ]
+  }
+];
+
+const main = document.getElementById('main');
+const menu = document.getElementById('menu');
+SECTIONS.forEach((sec, i)=>{
+  const n = i+1;
+  // menu button
+  const a = document.createElement('a');
+  a.href = '#sec'+n;
+  a.innerHTML = '<span class="num">'+n+'</span>'+sec.title;
+  menu.appendChild(a);
+  // section
+  const s = document.createElement('section');
+  s.id = 'sec'+n;
+  s.innerHTML = '<div class="sec-head"><div class="n">'+n+'</div><h2>'+sec.title+'</h2></div>';
+  sec.cards.forEach(c=>{
+    const card = document.createElement('div');
+    card.className='card';
+    let html = '<h3>'+c.t+'</h3>';
+    if(c.flag) html += '<div class="flag">⚠ '+c.flag+'</div>';
+    html += '<p class="gist">'+c.g+'</p>';
+    html += '<video controls preload="metadata" playsinline src="videos/'+c.v+'.mp4#t=0.1"></video>';
+    card.innerHTML = html;
+    s.appendChild(card);
+  });
+  main.appendChild(s);
+});
+
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', ()=>{
+  toTop.style.display = window.scrollY>400 ? 'block':'none';
+});
+toTop.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
+</script>
+
+<footer>車子使用說明 · 依實際車輛操作為準</footer>
 </body>
 </html>
